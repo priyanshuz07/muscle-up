@@ -1,0 +1,77 @@
+.virtual-store { position:fixed; inset:0; height:100dvh; display:flex; flex-direction:column; user-select:none; -webkit-touch-callout:none; background:#0c0d0e }
+.store-header,.store-links,.store-links a,.store-actions,.store-tools,.tips>div,.got-it,.shortcuts button,.store-panel h3 { display:flex; align-items:center }
+.store-header { justify-content:space-between; gap:12px; padding:max(11px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) 11px max(24px,env(safe-area-inset-left)); border-bottom:1px solid #ffffff16 }
+.store-header .brand { width:176px }
+.store-links { gap:22px; font-weight:570; font-size:14px }
+.store-links a { gap:9px; min-height:40px }
+.store-links a:hover { color:var(--lime) }
+.stage { flex:1; overflow:hidden; min-height:0; position:relative; isolation:isolate }
+.stage .splash { position:absolute }
+.stage,.store-canvas,.joystick { touch-action:none; overscroll-behavior:none }
+.store-canvas { display:block; position:absolute; inset:0; width:100%; height:100%; cursor:grab; -webkit-user-select:none }
+.store-tools,.store-actions,.joystick,.instructions,.hover-card { position:absolute }
+.glass { background:rgb(16 18 18 / 92%); border:1px solid #ffffff36; box-shadow:0 5px 16px #0003 }
+.store-tools { top:20px; right:max(22px,env(safe-area-inset-right)); gap:9px }
+.store-actions { bottom:max(25px,env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); gap:12px }
+.store-actions .button { border-radius:10px }
+.store-actions .glass:hover { background:#242625 }
+.hover-card { bottom:98px; left:50%; transform:translateX(-50%); padding:12px 19px; border-radius:24px; font-size:14px; font-weight:640; white-space:nowrap; pointer-events:none }
+.instructions { top:22px; left:max(22px,env(safe-area-inset-left)); padding:19px 24px 15px 19px; border-radius:14px }
+.instructions .icon { position:absolute; top:3px; right:3px }
+.instructions h3 { font-size:16px; letter-spacing:-.03em; padding-right:17px; margin-bottom:16px }
+.tips { display:grid; gap:13px; font-size:14px; color:#dedfe0 }
+.tips>div { gap:12px }
+.tips svg { width:19px; height:19px; color:var(--lime) }
+.tips .touch-tip { display:none }
+.got-it { font-size:13px; font-weight:680; margin:13px 0 -3px; gap:8px; color:var(--lime); min-height:30px }
+.store-panel { width:min(400px,92vw) }
+.store-panel .dialog-body { padding:29px }
+.store-panel h2 { font-size:27px; margin-bottom:22px }
+.store-panel h3 { font-size:15px; gap:8px; margin-block:22px 14px }
+.store-panel .button { width:100%; margin-top:12px; min-height:48px }
+.store-panel .tips { margin-bottom:12px }
+.quality button { text-transform:capitalize; flex:1; min-height:42px }
+.shortcuts { margin-bottom:12px }
+.shortcuts button { text-align:left; justify-content:flex-start; width:100%; padding:9px 4px; border-bottom:1px solid var(--line); font-size:15px; font-weight:540; gap:16px }
+.shortcuts button:hover { color:var(--lime) }
+.shortcuts img { width:36px; height:44px; object-fit:contain }
+.shortcuts svg { margin-left:auto; color:var(--lime) }
+.joystick { display:none; width:116px; height:116px; bottom:max(26px,env(safe-area-inset-bottom)); left:max(24px,env(safe-area-inset-left)); border-radius:50%; border:1.5px solid #ffffff6b; background:#1113168a; box-shadow:inset 0 0 20px #0003 }
+.joystick div { pointer-events:none; width:43%; height:43%; display:grid; place-items:center; background:#242626ed; color:var(--lime); border:1px solid #ffffff65; border-radius:50% }
+@media(pointer:coarse),(max-width:760px) {
+  .joystick { display:grid; place-items:center }
+  .tips .keyboard-tip { display:none }
+  .tips .touch-tip { display:flex }
+  .store-actions { left:auto; transform:none; right:max(24px,env(safe-area-inset-right)) }
+  .store-actions .button { min-height:48px; padding:0 15px; font-size:14px; gap:8px }
+  .store-links .normal-link { display:none }
+  .store-tools { top:15px; right:max(14px,env(safe-area-inset-right)) }
+  .instructions { left:max(14px,env(safe-area-inset-left)); top:15px; padding:16px 18px; border-radius:12px }
+  .tips { font-size:13px; gap:10px }
+  .instructions h3 { margin-bottom:13px; font-size:15px }
+  .got-it { margin-top:8px }
+}
+@media(max-width:620px) {
+  .store-header { padding: max(8px,env(safe-area-inset-top)) 16px 8px }
+  .store-header .brand { width:clamp(119px,37vw,161px) }
+  .store-links { gap:13px; font-size:13px }
+  .store-links a { gap:6px }
+  .store-tools { flex-direction:column-reverse }
+  .store-actions { right:16px; flex-direction:column; align-items:stretch; gap:9px; bottom:max(22px,env(safe-area-inset-bottom)) }
+  .joystick { width:108px; height:108px; left:18px; bottom:max(22px,env(safe-area-inset-bottom)) }
+  .store-actions .button { min-height:45px; font-size:13px; justify-content:space-between }
+  .hover-card { bottom:150px }
+  .store-panel .dialog-body { padding:24px }
+}
+@media(max-height:500px) {
+  .store-header { padding-block:4px }
+  .store-actions,.joystick { bottom:max(14px,env(safe-area-inset-bottom)) }
+  .joystick { width:90px; height:90px }
+  .instructions { top:10px; padding:11px 15px }
+  .instructions .tips { gap:5px; font-size:12px }
+  .instructions h3 { margin-bottom:8px }
+}
+.virtual-store ~ .toast { bottom:calc(94px + env(safe-area-inset-bottom)) }
+@media(max-width:620px) {
+  .virtual-store ~ .toast { bottom:calc(132px + env(safe-area-inset-bottom)) }
+}

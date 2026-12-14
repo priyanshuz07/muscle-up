@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.vercel/
+work/
+attachments/
+generated_images/
+*.local
+.DS_Store

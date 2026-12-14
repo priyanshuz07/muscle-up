@@ -1,0 +1,132 @@
+dialog {
+  position:fixed; margin:auto; padding:0; width:min(92vw,500px); color:inherit; border:1px solid #343636;
+  max-height:calc(100dvh - 48px); max-width:none; background:#151617; border-radius:18px;
+  box-shadow:0 20px 80px #0009; overscroll-behavior:contain; scrollbar-width:thin
+}
+dialog[open] { animation:appear .18s ease-out }
+dialog::backdrop { background:#000a }
+.dialog-body { position:relative }
+.dialog-body .close { position:absolute; top:14px; right:14px; z-index:2; border-radius:50%; width:39px; height:39px; background:#222425; border:1px solid #383a3b }
+.dialog-head { display:flex; align-items:center; min-height:73px; padding:0 60px 0 25px; border-bottom:1px solid var(--line) }
+.dialog-head h2 { font-size:27px }
+dialog .empty { margin:auto; height:80% }
+dialog .empty p { font-size:14px }
+dialog .empty h3 { font-size:20px }
+dialog p { font-size:14px }
+dialog fieldset { min-width:0 }
+dialog legend { font-size:14px; margin-bottom:11px; font-weight:630 }
+.product { width:min(920px,94vw) }
+.details { display:grid; grid-template-columns:42% 1fr }
+.details-image { min-height:460px; position:relative }
+.details-image img { position:absolute; width:85%; height:72%; object-fit:contain; filter:drop-shadow(0 23px 14px #0009) }
+.details-copy { display:flex; flex-direction:column; align-items:flex-start; gap:19px; padding:54px 34px 32px }
+.details-copy .eyebrow { font-size:11px }
+.details-copy h2 { font-size:clamp(30px,3vw,41px); letter-spacing:0; line-height:1.15; margin-top:-5px }
+.details-price { display:flex; align-items:center; gap:16px; font-size:24px; font-weight:690; letter-spacing:-.035em }
+.details-price span { padding-left:16px; border-left:1px solid #414242; color:#c4c6c7; font-size:14px; font-weight:480; letter-spacing:0 }
+.details-buy,.cart-qty { display:flex; align-items:center; gap:12px }
+.details-buy { margin-top:auto; width:100%; padding-top:6px }
+.details-buy .button { flex:1 }
+.quantity { display:inline-flex; align-items:center; border-radius:8px; border:1px solid #383b3c; background:#101112; font-size:15px; font-weight:620 }
+.quantity button { display:grid; place-items:center; height:50px; width:42px }
+.quantity output { min-width:25px; text-align:center }
+.options { gap:8px }
+.options button,.payment label { font-size:13px; font-weight:500; min-height:39px; padding:0 12px }
+.options button[aria-pressed=true],.payment label:has(:checked) { color:var(--lime); background:#bcfa1810; border-color:#bcfa18a1 }
+.cart { border-radius:0; max-height:none; height:100dvh; margin:0 0 0 auto; width:min(470px,100%); border:0; border-left:1px solid #303233 }
+.cart[open] { animation:slide-in .21s ease-out }
+@keyframes slide-in { from { transform:translateX(100%) } to { transform:translateX(0) } }
+.cart .dialog-body { height:100%; display:flex; flex-direction:column }
+.basket-list { padding-inline:24px; flex:1; overflow:auto; overscroll-behavior:contain }
+.cart-row { padding-block:20px; display:flex; gap:15px; align-items:flex-start }
+.cart-row+.cart-row { border-top:1px solid var(--line) }
+.thumb { width:80px; height:96px; border-radius:9px; flex-shrink:0 }
+.thumb img { width:83%; height:85%; min-height:0; object-fit:contain }
+.item { flex:1 }
+.item h3 { font-size:15px; line-height:1.4; letter-spacing:-.015em; font-weight:640 }
+.item p,.item small,.cart-row small { font-size:12px; color:var(--muted); margin-top:5px; display:block; line-height:1.35 }
+.cart-qty { margin-top:8px; gap:5px }
+.cart-qty .quantity { font-size:13px }
+.cart-qty .quantity button { width:34px; height:34px }
+.cart-qty .icon { height:40px; width:40px; color:var(--muted) }
+.cart-qty .icon:hover { color:#ff9999 }
+.line-price { text-align:right; flex-shrink:0 }
+.line-price strong { font-weight:630; font-size:15px }
+.basket-actions { padding:24px 24px max(14px,env(safe-area-inset-bottom)); background:#111213; border-top:1px solid var(--line) }
+.totals { display:grid; gap:12px; font-size:14px; color:#cacccd }
+.totals>div { display:flex; justify-content:space-between }
+.totals strong { font-weight:570; color:white }
+.totals>div:last-child { margin-top:4px; padding-block:18px; border-top:1px solid var(--line); font-weight:680; font-size:20px; color:white }
+.totals>div:last-child strong { color:var(--lime); font-weight:720 }
+.basket-actions button { width:100% }
+.text-link { font-size:14px; font-weight:620; padding-block:14px; color:white }
+.basket-actions .text-link { margin-top:6px }
+.checkout { width:min(940px,94vw) }
+.checkout-wrap { padding:24px 30px 30px }
+.checkout-columns { display:grid; grid-template-columns:1fr 1fr; gap:36px }
+.checkout-columns h3 { font-weight:675; font-size:18px; letter-spacing:-.03em }
+.demo-message { display:flex; align-items:center; padding:13px 15px; gap:12px; line-height:1.5; font-size:13px; background:#bcfa1809; border:1px solid #bcfa1833; color:#e1e8cd; border-radius:9px; margin-bottom:24px }
+.demo-message svg,.summary .text-link,.text-link:hover,.quantity button:enabled:hover { color:var(--lime) }
+.summary { padding:20px; background:#0e0f10; border-radius:12px; align-self:start; min-width:0 }
+.summary>div:first-child { display:flex; align-items:center; justify-content:space-between; gap:5px }
+.summary .text-link { padding:3px; font-size:13px }
+.summary .thumb { width:56px; height:70px }
+.summary .totals { border-top:1px solid var(--line); padding-top:18px }
+.summary .totals>div:last-child { padding-bottom:0 }
+.summary-items { max-height:300px; overflow:auto; scrollbar-width:thin }
+.checkout form,.checkout form>label { display:grid; gap:16px; font-size:14px; font-weight:560; min-width:0 }
+.checkout form>label { gap:7px; font-size:13px }
+.checkout input:not([type=radio]),.checkout textarea { width:100%; background:#0d0e0f; padding:12px; font-size:16px; line-height:1.3; font-weight:430; outline:none; border:1px solid #393b3c; border-radius:7px; resize:vertical }
+.checkout input:focus,.checkout textarea:focus { border-color:var(--lime) }
+.payment label { position:relative; gap:6px; flex:1; padding-inline:8px; white-space:nowrap; min-height:43px }
+.payment label input { position:absolute; margin:0; width:100%; height:100%; opacity:0; cursor:pointer }
+.payment label:has(:focus-visible) { outline:2px solid var(--lime); outline-offset:2px }
+.confirmation { text-align:center; padding:50px 22px 36px; display:grid; gap:14px; justify-items:center }
+.confirmation>div { display:grid; place-items:center; background:var(--lime); color:#111; width:68px; height:68px; border-radius:50%; margin-bottom:10px }
+.confirmation .button { margin-top:12px }
+.confirmation strong { color:white }
+@media(max-width:850px) {
+  .details-copy { padding:54px 22px 24px }
+  .details { grid-template-columns:38% 1fr }
+  .checkout-columns { grid-template-columns:1fr; gap:28px }
+  .checkout { width:min(550px,98vw) }
+  .summary-items { max-height:220px }
+}
+@media(max-width:680px) {
+  dialog:not(.cart) { margin:auto auto 0; width:100%; max-height:95dvh; border-radius:20px 20px 0 0; padding-bottom:env(safe-area-inset-bottom) }
+  .details { display:block }
+  .details-image { min-height:0; height:clamp(132px,27dvh,290px) }
+  .details-image img { height:83% }
+  .details-copy { padding:24px 20px; gap:15px }
+  .details-copy h2 { font-size:28px }
+  .details-copy p { font-size:13px }
+  .details-buy .button,.checkout .button { min-height:48px }
+  .quantity button { width:38px; height:46px }
+  .details-price { font-size:21px }
+  .details-buy { padding-top:1px }
+  .dialog-head { padding-left:20px; min-height:66px }
+  .dialog-head h2 { font-size:25px }
+  .dialog-body .close { top:12px; right:12px }
+  .basket-list { padding-inline:18px }
+  .basket-actions { padding:20px 18px max(6px,env(safe-area-inset-bottom)) }
+  .cart-row { gap:12px; padding-block:16px }
+  .thumb { width:63px; height:85px }
+  .item h3,.line-price strong { font-size:14px }
+  .checkout-wrap { padding:18px }
+  .checkout-columns h3 { font-size:16px }
+  .summary { padding:14px }
+  .summary-items { max-height:200px }
+  .summary .totals { font-size:13px; gap:9px }
+  .summary .totals>div:last-child { font-size:17px; padding-top:14px }
+  .options button,.payment label { font-size:12px }
+}
+@media(max-width:360px) {
+  .cart-qty .quantity button { width:29px }
+  .cart-row { gap:9px }
+  .details-buy { gap:8px }
+  .details-buy .button { padding-inline:10px }
+}
+@media(max-height:470px) and (orientation:landscape) {
+  .cart .dialog-body { min-height:480px }
+  .details { grid-template-columns:33% 1fr }
+}

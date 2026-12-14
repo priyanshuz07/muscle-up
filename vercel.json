@@ -1,0 +1,8 @@
+{
+  "framework": "vite",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/shop", "destination": "/index.html" },
+    { "source": "/store", "destination": "/index.html" }
+  ]
+}
